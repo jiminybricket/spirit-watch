@@ -1,0 +1,41 @@
+{
+  "from_port": "GEX",
+  "origin_name": "Geelong",
+  "earliest_date": "2027-01-02",
+  "latest_date": "2027-01-08",
+  "preferred_date": "2027-01-02",
+  "adults": 2,
+  "remind_every_minutes": 60,
+  "min_hours_before_departure": 3,
+  "vehicle": {
+    "hadHighForcedToLow": false,
+    "make": "Toyota",
+    "makeDisplay": "Toyota",
+    "model": "Corolla",
+    "modelDisplay": "Corolla",
+    "lengthCategory": "Standard",
+    "lengthInMetres": 4.41,
+    "lengthWithTowedUnit": null,
+    "heightCategory": "Unknown",
+    "heightInMetres": 1.479,
+    "isOversized": false,
+    "bodyShape": "Hatchback",
+    "year": "2015 - 2026",
+    "yearDisplay": "2015 - 2026",
+    "campervanSelection": "Unknown",
+    "isElectricOrHybrid": false,
+    "isAddingExtraHeight": false,
+    "isAddingBikeRack": false,
+    "towedVehicle": {
+      "type": "None",
+      "heightCategory": null,
+      "isFifthWheeler": false,
+      "rego": null
+    },
+    "rego": null,
+    "needToAskIfCarryingAnythingOnRoof": true,
+    "needToAskIfCarryingOverheightCargoOnRoof": false,
+    "isCarryingSomethingOnRoof": false,
+    "userHasAnsweredAllVehicleHeightQuestions": true
+  }
+}
