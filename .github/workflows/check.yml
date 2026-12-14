@@ -1,0 +1,48 @@
+name: Spirit of Tasmania watcher
+
+on:
+  schedule:
+    # Every 10 minutes; each run keeps checking every 2 minutes for 9 minutes.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Send a test notification to both phones"
+        type: boolean
+        default: true
+
+concurrency:
+  group: spirit-watcher
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore memory of alerts already sent
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: watcher-state-${{ github.run_id }}
+          restore-keys: watcher-state-
+
+      - name: Check availability
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_NOTIFY: ${{ inputs.test_notify && '1' || '' }}
+          RUN_FOR_SECONDS: "540"
+          CHECK_EVERY_SECONDS: "120"
+        run: python3 check.py
+
+      - name: Save memory of alerts sent
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: watcher-state-${{ github.run_id }}-${{ github.run_attempt }}
